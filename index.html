@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人格心理学 · 课程模块总结 | 首都师范大学</title>
+<style>
+  :root{
+    --ink:#2b2836; --sub:#6b687a; --line:#e9e5f0;
+    --brand:#4a4382; --brand2:#6f66b0; --brand-soft:#f0edfb;
+    --amber:#d98b4a; --amber-soft:#fdf2e7;
+    --teal:#2e8b86; --teal-soft:#e7f4f2;
+    --rose:#c25d78; --rose-soft:#fbeef2;
+    --bg:#faf8f5; --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* Hero */
+  header.hero{background:linear-gradient(135deg,#3b3663 0%,#544c93 55%,#6f66b0 100%);color:#fff;padding:58px 0 70px;position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;right:-80px;top:-90px;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.07)}
+  header.hero::before{content:"";position:absolute;right:90px;bottom:-140px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.05)}
+  .badge{display:inline-block;font-size:13px;letter-spacing:2px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:5px 14px;border-radius:50px;margin-bottom:18px}
+  h1{font-size:40px;line-height:1.25;font-weight:800;letter-spacing:1px}
+  .hero .sub{margin-top:14px;font-size:17px;opacity:.92;max-width:720px}
+  .meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+  .meta span{font-size:13px;background:rgba(255,255,255,.13);padding:6px 13px;border-radius:8px}
+
+  /* Notice */
+  .notice{background:var(--amber-soft);border:1px solid #f3dcbf;border-left:4px solid var(--amber);border-radius:10px;padding:16px 20px;margin:26px 0 6px;font-size:14px;color:#7a5637}
+  .notice b{color:#a3612b}
+
+  section{padding:34px 0}
+  h2.sec{font-size:24px;font-weight:800;display:flex;align-items:center;gap:12px;margin-bottom:20px}
+  h2.sec::before{content:"";width:6px;height:24px;background:linear-gradient(var(--brand),var(--brand2));border-radius:4px}
+  .lead{color:var(--sub);font-size:15px;margin-top:-8px;margin-bottom:22px}
+
+  /* Framework */
+  .qbox{background:var(--brand-soft);border:1px solid #ded8f5;border-radius:14px;padding:22px 24px;margin-bottom:22px}
+  .qbox .k{font-size:13px;color:var(--brand);font-weight:700;letter-spacing:1px}
+  .qbox .q{font-size:20px;font-weight:800;color:#33305a;margin-top:6px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:0 4px 18px rgba(74,67,130,.04)}
+  .panel h3{font-size:16px;margin-bottom:14px;color:var(--brand)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:13px;padding:7px 12px;border-radius:8px;background:var(--teal-soft);color:#226b67;font-weight:600}
+  .chip.s{background:var(--rose-soft);color:#a34a63}
+
+  /* Modules */
+  .mods{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.mods{grid-template-columns:1fr}}
+  .mod{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;position:relative;box-shadow:0 6px 22px rgba(43,40,54,.04);transition:.2s}
+  .mod:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(74,67,130,.10)}
+  .mod .no{position:absolute;top:18px;right:20px;font-size:30px;font-weight:800;color:#efeaf8}
+  .mod .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;padding:3px 9px;border-radius:6px;background:var(--brand-soft);color:var(--brand);margin-bottom:10px}
+  .mod.t2 .tag{background:var(--amber-soft);color:var(--amber)}
+  .mod.t3 .tag{background:var(--teal-soft);color:var(--teal)}
+  .mod.t4 .tag{background:var(--rose-soft);color:var(--rose)}
+  .mod h3{font-size:18px;font-weight:800;margin-bottom:4px;padding-right:44px}
+  .mod .dek{font-size:13px;color:var(--sub);margin-bottom:14px;font-style:italic}
+  .mod ul{list-style:none;margin:0}
+  .mod li{font-size:14px;padding-left:18px;position:relative;margin-bottom:8px;color:#403d4c}
+  .mod li::before{content:"";position:absolute;left:2px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--brand2)}
+  .mod.t2 li::before{background:var(--amber)} .mod.t3 li::before{background:var(--teal)} .mod.t4 li::before{background:var(--rose)}
+  .mod li b{color:var(--ink)}
+  .people{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;color:var(--sub)}
+  .people b{color:var(--brand)}
+  .quote{margin-top:12px;background:var(--brand-soft);border-radius:8px;padding:10px 12px;font-size:13px;color:#4b4571;font-style:italic}
+
+  /* Table */
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+  table{border-collapse:collapse;width:100%;min-width:720px;font-size:13.5px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:linear-gradient(135deg,#4a4382,#6f66b0);color:#fff;font-weight:700;position:sticky;top:0}
+  tbody tr:hover{background:#faf9fe}
+  td:first-child{font-weight:700;color:var(--brand);white-space:nowrap}
+
+  footer{background:#eeebf5;color:#5b576b;padding:30px 0;font-size:13px;margin-top:20px}
+  footer a{color:var(--brand);text-decoration:none}
+  .src{margin-top:8px}
+  .src li{margin-bottom:6px;list-style:none;padding-left:16px;position:relative}
+  .src li::before{content:"·";position:absolute;left:2px;color:var(--brand2)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">课程学习笔记 · 分模块总结</span>
+    <h1>人格心理学</h1>
+    <div class="sub">首都师范大学 · 师保国 教授主讲 · 首批国家级一流本科课程。围绕"什么决定一个人的行为——人格还是环境？"这一核心问题，系统梳理人格研究的七大主题与六大流派。</div>
+    <div class="meta">
+      <span>🏫 首都师范大学 心理学院</span>
+      <span>👤 主讲：师保国 教授</span>
+      <span>🎬 B站《人格心理学（完整版）》</span>
+      <span>📚 国家级一流本科课程</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="notice">
+    <b>关于资料来源：</b>本总结依据该课程的<b>公开课堂笔记</b>、<b>首都师范大学官方课程大纲</b>及 B 站专栏学习整理而成。由于 B 站视频接口触发了平台风控，未能逐条读取官方分 P 编号，因此以下模块是<b>按课程主题重组</b>的体系化总结，内容忠实于原课，但编号与视频分 P 不一定一一对应。
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">一、课程整体框架</h2>
+    <p class="lead">整门课 = 1 个核心问题 × 7 大研究主题 × 6 大学派视角</p>
+    <div class="qbox">
+      <div class="k">核心问题 · CORE QUESTION</div>
+      <div class="q">什么在决定一个人的行为——是人格，还是环境？</div>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <h3>七大研究主题（研究什么）</h3>
+        <div class="chips">
+          <span class="chip">① 人性哲学</span>
+          <span class="chip">② 人格结构</span>
+          <span class="chip">③ 人格动力</span>
+          <span class="chip">④ 人格发展</span>
+          <span class="chip">⑤ 人格成因</span>
+          <span class="chip">⑥ 人格改变</span>
+          <span class="chip">⑦ 人格测量</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>六大学派（用什么视角）</h3>
+        <div class="chips">
+          <span class="chip s">精神分析</span>
+          <span class="chip s">行为主义</span>
+          <span class="chip s">人本主义</span>
+          <span class="chip s">特质学派</span>
+          <span class="chip s">生物学派</span>
+          <span class="chip s">认知学派</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">二、各模块总结</h2>
+    <p class="lead">按"导论 → 六大流派 → 测量与应用"的逻辑，共 10 个模块</p>
+    <div class="mods">
+
+      <!-- 1 -->
+      <div class="mod">
+        <span class="no">01</span>
+        <span class="tag">导论</span>
+        <h3>绪论：什么是人格</h3>
+        <div class="dek">建立人格的基本图景</div>
+        <ul>
+          <li><b>研究内容：</b>人格是人适应环境时在能力、情绪、需要、动机、价值观、气质、性格等方面的整合，是给人特色的<b>心身组织</b>（重"心"，也含身体体质）。</li>
+          <li><b>六大性质：</b>整体性、稳定性、独特性、共同性、社会性（详见下方要点）。</li>
+          <li><b>整体观：</b>人格如"完整的大象"，每个流派只摸到一部分——须多视角整合。</li>
+          <li><b>方法论提醒：</b>不能把相关关系当成因果关系；理性看待心理测试，只有科学、标准化的测验才可信。</li>
+        </ul>
+        <div class="people"><b>关键词：</b>心身组织 · 整体性 · 稳定性 · 独特性 · 社会性 · 大象寓言</div>
+        <div class="quote">健康的人格必须是内在、精密、协调、一致的整体；一旦分裂，整个人就"乱套"。</div>
+      </div>
+
+      <!-- 2 -->
+      <div class="mod t2">
+        <span class="no">02</span>
+        <span class="tag">导论</span>
+        <h3>人格的六大基本性质</h3>
+        <div class="dek">理解"人格"这个概念的核心</div>
+        <ul>
+          <li><b>整体性：</b>人格是内在一致的整体。精神分裂（schizophrenia）实质即人格分裂；弗洛伊德认为本我、自我、超我协调一致才健康。</li>
+          <li><b>稳定性：</b>跨时间、跨情境的稳定；但高度稳定 ≠ 一成不变，仍有一定弹性，不排斥可塑性。</li>
+          <li><b>独特性：</b>"世界上找不到两片相同的树叶"。</li>
+          <li><b>共同性：</b>同一群体共享的价值观等。</li>
+          <li><b>社会性：</b>人格带社会属性，受社会文化与情境影响，但不排斥自然属性。</li>
+        </ul>
+        <div class="people"><b>关键词：</b>精神分裂 · 本我/自我/超我 · 跨情境 · 可塑性</div>
+      </div>
+
+      <!-- 3 -->
+      <div class="mod t3">
+        <span class="no">03</span>
+        <span class="tag">流派一</span>
+        <h3>精神分析流派（古典）</h3>
+        <div class="dek">弗洛伊德：无意识决定论</div>
+        <ul>
+          <li><b>无意识理论：</b>意识只是"冰山露出水面的一角"，无意识才是水下巨大的主体。</li>
+          <li><b>方法演进：</b>催眠（恢复痛苦记忆、疏泄压抑情绪）→ <b>自由联想</b>（放松状态下思绪自然涌现）→ <b>梦的解析</b>（通往无意识的捷径）。</li>
+          <li><b>人格结构：</b>本我（快乐原则）、自我（现实原则）、超我（道德原则），三者协调即心理健康。</li>
+          <li><b>动力与防御：</b>力比多心理能量、压抑、防御机制；<b>升华</b>——创作、绘画、写作、诗词歌赋可释放被压抑能量，具治愈作用。</li>
+          <li><b>局限：</b>古典理论有局限，催生了新精神分析。</li>
+        </ul>
+        <div class="people"><b>关键人物：</b><b>弗洛伊德</b></div>
+        <div class="quote">"泰坦尼克号"撞上的冰山，在水面下早已存在——你看到的行为，背后是庞大的无意识。</div>
+      </div>
+
+      <!-- 4 -->
+      <div class="mod t3">
+        <span class="no">04</span>
+        <span class="tag">流派一·发展</span>
+        <h3>新精神分析流派</h3>
+        <div class="dek">从"生物本能"转向"社会文化"</div>
+        <ul>
+          <li><b>继承：</b>接受无意识、童年经历的影响（但非绝对）、防御机制、梦的解释。</li>
+          <li><b>革新：</b>强调<b>社会、文化因素</b>，革新研究方法，并主张更积极的人性观。</li>
+          <li><b>荣格：</b>集体无意识；<b>阿妮玛</b>（男性中的女性面）、<b>阿尼姆斯</b>（女性中的男性面）、<b>阴影</b>（能量源泉，可善可恶）。</li>
+          <li><b>埃里克森：</b>"自我同一性对角色混乱"是青少年核心冲突；<b>少年成名</b>因名利聚焦易生"万能感"、角色混乱、定位不清。</li>
+          <li><b>其他代表：</b>阿德勒（自卑与超越）、霍妮、弗洛姆、沙利文。</li>
+        </ul>
+        <div class="people"><b>关键人物：</b><b>荣格 · 埃里克森 · 阿德勒 · 霍妮 · 弗洛姆</b></div>
+      </div>
+
+      <!-- 5 -->
+      <div class="mod t4">
+        <span class="no">05</span>
+        <span class="tag">流派二</span>
+        <h3>行为主义与社会学习流派</h3>
+        <div class="dek">环境塑造行为（情境论）</div>
+        <ul>
+          <li><b>核心主张：</b>人的行为由外部环境塑造——<b>情境论</b>；与特质论（内在决定）相对。</li>
+          <li><b>巴甫洛夫：</b>经典条件反射。</li>
+          <li><b>华生：</b>行为主义创始人，强调环境决定论。</li>
+          <li><b>斯金纳：</b>操作性条件反射，<b>强化与惩罚</b>是行为塑造的关键（外部动力）。</li>
+          <li><b>班杜拉：</b>观察学习、模仿——认知因素开始进入行为框架。</li>
+        </ul>
+        <div class="people"><b>关键人物：</b><b>巴甫洛夫 · 华生 · 斯金纳 · 班杜拉</b></div>
+      </div>
+
+      <!-- 6 -->
+      <div class="mod t4">
+        <span class="no">06</span>
+        <span class="tag">流派三</span>
+        <h3>认知流派</h3>
+        <div class="dek">人如何解释世界，决定其行为</div>
+        <ul>
+          <li><b>个人构念理论（凯利）：</b>人像科学家，用"构念"解释世界；构念须在现实中检验，并据结果不断调整、更新，保持开放。</li>
+          <li><b>构念与心理健康：</b>借鉴他人好构念以完善自己；构念系统不完善会导致心理问题，治疗即检视并重建构念系统。</li>
+          <li><b>场依存性 / 场独立性：</b>认知依赖外部环境还是内部参照（并可与自闭症作区分）。</li>
+          <li><b>认知—社会—学习：</b>三者相互作用、相互影响；颠覆刻板认知，既需经验主义，更需灵活。</li>
+          <li><b>抑郁的认知观：</b>受根深蒂固的负面信念系统影响 → 建立积极正面的价值观。</li>
+        </ul>
+        <div class="people"><b>关键人物：</b><b>凯利</b>（个人构念）</div>
+      </div>
+
+      <!-- 7 -->
+      <div class="mod">
+        <span class="no">07</span>
+        <span class="tag">流派四</span>
+        <h3>特质流派</h3>
+        <div class="dek">用稳定的特质维度描述人</div>
+        <ul>
+          <li><b>特质概念：</b>一种特质即一个人格维度，据人们在某特征上的表现程度分类；假设为时间稳定、跨情境稳定。</li>
+          <li><b>两种研究法：</b>一般规律研究法（所有人在单一维度上定位比较）；特殊规律研究法（找出个体独特的 5–10 个特质组合）。</li>
+          <li><b>奥尔波特：</b>共同特质 / 个人特质；个人特质分<b>首要、中心、次要</b>特质。</li>
+          <li><b>默里：</b>心因性需要（27 种）——"在某条件下以特定方式反应的准备状态"；重要性在于与自己的其他需要相比，而非与他人比。</li>
+          <li><b>大五人格：</b>神经质、亲和性、外向性、求新性（开放性）、尽责性。</li>
+          <li><b>优势与批评：</b>客观测量、应用性强、催生大量研究；但不解释特质从何而来、如何帮助极端者，缺乏统一理论。</li>
+        </ul>
+        <div class="people"><b>关键人物：</b><b>奥尔波特 · 默里 · 艾森克</b></div>
+      </div>
+
+      <!-- 8 -->
+      <div class="mod t2">
+        <span class="no">08</span>
+        <span class="tag">流派五</span>
+        <h3>人本主义流派</h3>
+        <div class="dek">强调人的潜能与成长（第三势力）</div>
+        <ul>
+          <li><b>核心：</b>关注人的积极性、主观体验与自我实现潜能，反对把人还原为本能或环境产物。</li>
+          <li><b>马斯洛：</b>需要层次理论、自我实现。</li>
+          <li><b>罗杰斯：</b>自我概念、无条件积极关注、充分发挥个人潜能。</li>
+          <li><b>呼应：</b>与新精神分析的"积极面"主张相通，服务于课程"塑造健全人格"的目标。</li>
+        </ul>
+        <div class="people"><b>关键人物：</b><b>马斯洛 · 罗杰斯</b>　<span style="color:#b08a5a">（此模块依据课程大纲补充，课堂笔记记录较少）</span></div>
+      </div>
+
+      <!-- 9 -->
+      <div class="mod t2">
+        <span class="no">09</span>
+        <span class="tag">流派六</span>
+        <h3>生物学流派</h3>
+        <div class="dek">人格的生理与遗传基础</div>
+        <ul>
+          <li><b>核心：</b>人格差异源于遗传、生理基础与内部生物变化，行为的内在力量有生物学根源。</li>
+          <li><b>气质：</b>人格的早期生物性倾向。</li>
+          <li><b>艾森克三维模型：</b><b>内外向、神经质（情绪稳定性）、精神质（冲动控制 / 自我中心程度）</b>。</li>
+        </ul>
+        <div class="people"><b>关键人物：</b><b>艾森克</b>　<span style="color:#b08a5a">（结合课程大纲与笔记整理）</span></div>
+      </div>
+
+      <!-- 10 -->
+      <div class="mod t3">
+        <span class="no">10</span>
+        <span class="tag">应用</span>
+        <h3>人格测量、发展与改变</h3>
+        <div class="dek">如何评估人，以及如何促进成长</div>
+        <ul>
+          <li><b>人格测量：</b>自陈量表、投射测验、<b>人格—情境法</b>（同时研究特质、情境与行为三者关系）。</li>
+          <li><b>自陈量表的问题：</b>伪装、敷衍捣乱、反应倾向（社会赞许性、默从）；对策包括降低表面效度、检测伪装、施测监督、正反向题平衡等。</li>
+          <li><b>人格发展：</b>人格由弱变强、从小到大、从简单到复杂，是否可分阶段（如埃里克森的阶段论）。</li>
+          <li><b>人格改变：</b>人格异常的表现与矫治；人格能否改变——体现"稳定性"与"可塑性"的辩证统一。</li>
+        </ul>
+        <div class="people"><b>关键词：</b>自陈量表 · 投射测验 · 社会赞许性 · 发展阶段 · 可塑性</div>
+        <div class="quote">稳定性并不取消可塑性——理解人格，最终是为了理解自己与他人、促进健全成长。</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec">三、六大流派速览对比</h2>
+    <p class="lead">记住这张表，就抓住了整门课的骨架</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>流派</th><th>代表人物</th><th>行为的根本动因</th><th>核心概念</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>精神分析</td><td>弗洛伊德</td><td>无意识冲突、本能（力比多）</td><td>本我/自我/超我、防御机制、升华</td></tr>
+          <tr><td>新精神分析</td><td>荣格、埃里克森、阿德勒</td><td>无意识 + 社会文化因素</td><td>集体无意识、原型、自我同一性</td></tr>
+          <tr><td>行为主义</td><td>华生、斯金纳、班杜拉</td><td>外部环境、强化与惩罚</td><td>条件反射、观察学习、情境论</td></tr>
+          <tr><td>人本主义</td><td>马斯洛、罗杰斯</td><td>自我实现、成长潜能</td><td>需要层次、自我概念、积极关注</td></tr>
+          <tr><td>特质学派</td><td>奥尔波特、默里、艾森克</td><td>内在稳定的特质</td><td>大五人格、首要/中心/次要特质</td></tr>
+          <tr><td>生物学派</td><td>艾森克</td><td>遗传与生理基础</td><td>气质、内外向/神经质/精神质</td></tr>
+          <tr><td>认知学派</td><td>凯利</td><td>个人构念、信念系统</td><td>构念检验、场独立性、认知—社会—学习</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:#3b3663">一句话总结：</b>人格是稳定而可塑的整体；六大流派从不同侧面回答"人格与环境谁在决定行为"，共同拼出"完整的大象"。</div>
+    <div class="src">
+      <div style="margin-top:12px;font-weight:700;color:#3b3663">资料来源</div>
+      <ul>
+        <li>B 站课程动态《【首都师范大学】人格心理学（完整版）》公开课堂笔记（m.bilibili.com/opus/630614646387113984）</li>
+        <li>首都师范大学心理学院 · 国家级一流本科课程《人格心理学》官方介绍与课程大纲</li>
+        <li>国家高等教育智慧教育平台 / 中国大学 MOOC 课程简介（icourse163.org/course/CNU-1003016011）</li>
+        <li>B 站专栏《人格心理学（特质流派）》学习笔记</li>
+      </ul>
+    </div>
+    <div style="margin-top:14px;font-size:12px;opacity:.8">本总结为学习整理，版权归原课程与主讲人所有 · 生成于 2026-12-03</div>
+  </div>
+</footer>
+
+</body>
+</html>
